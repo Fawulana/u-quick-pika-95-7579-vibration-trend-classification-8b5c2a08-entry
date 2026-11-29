@@ -8,7 +8,6 @@ def X(a,n):
 def U(a):
  if not a:return
  s=sorted(a)
- if len(s)<3:return m(s)
  i=X(s,1)
  return m(s[i+1:])if s[i+1]-s[i]>=log(1.45)else m(s)
 def W(a,b,x,y,c=200):
@@ -27,8 +26,8 @@ def R(a,b):
  return a[-1]-(a[e[0]-1]+a[e[0]])/2<7
 def solve(t,v):
  lv=[log(x)if x>0 else-27.6 for x in v]
- s=sorted(lv);i=X(s,3)if len(s)>3 else-1
- if len(s)>3 and s[i+1]-s[i]>=log(4):
+ s=sorted(lv)
+ if len(s)>3 and s[(i:=X(s,3))+1]-s[i]>=log(4):
   h=(s[i]+s[i+1])/2;at=[x for x,y in zip(t,lv)if y>h];al=[y for x,y in zip(t,lv)if y>h]
  else:at,al=t,lv
  if len(at)<15 or at[-1]-at[0]<14:return"insufficient_data",None
