@@ -8,11 +8,17 @@ def X(a,n):
 def U(a):
  if not a:return
  s=sorted(a)
- i=X(s,1)
- return m(s[i+1:])if s[i+1]-s[i]>=log(1.45)else m(s)
+ g=0;i=0
+ for j in range(len(s)-1):
+  d=s[j+1]-s[j]
+  if d>g:g=d;i=j
+ return m(s[i+1:])if g>=log(29)-log(20)else m(s)
 def W(a,b,x,y,c=200):
- w=b[l(a,x):l(a,y)]
- return U(w[::len(w)//c+1])if len(w)>2 else None
+ lo=l(a,x);hi=l(a,y)
+ w=b[lo:hi]
+ if len(w)<3:return
+ h=len(w)//c+1
+ return U(w[::h])
 def F(a,t):
  j=l(a,t)
  return j>5 and len(a)-j>6 and a[j-1]-a[0]>=10 and a[-1]-a[j]>=14
@@ -63,7 +69,7 @@ def solve(t,v):
  def K2(o):
   w=sorted(cl[l(ct,o):l(ct,min(t1,o+20))]);return w[int(.9*(len(w)-1))]if len(w)>2 else None
  def Q():
-  e=[i for i in range(len(ct))if cl[i]>L0+.25]
+  e=[i for i,v in enumerate(cl)if v>L0+.25]
   if len(e)<3:return
   c=[[e[0]]]
   for i in e[1:]:
@@ -71,11 +77,12 @@ def solve(t,v):
    else:c.append([i])
   b=None
   for g in c:
-   if len(g)>2 and ct[g[-1]]-ct[g[0]]>=2:
-    p=max(cl[i]for i in g)
-    if b is None or p>b[0]:b=(p,g)
+   if len(g)<3 or ct[g[-1]]-ct[g[0]]<2:continue
+   p=max(cl[i]for i in g)
+   if b is None or p>b[0]:b=(p,g)
   if b is None:return
-  f=b[1][0];return(ct[f-1]+ct[f])/2 if f else ct[f]
+  f=b[1][0]
+  return ct[f]if f==0 else(ct[f-1]+ct[f])/2
  def O(o,p):
   if p is None or p-L0<=.35 or p-L1<=.25 or L1-L0>=.45*(p-L0):return 0
   e=[j for j in range(l(ct,o),len(ct))if cl[j]>L0+.35*(p-L0)]
@@ -89,9 +96,10 @@ def solve(t,v):
  c=Y(L0+.2*D)
  if c is None:return"no_change",None
  w=Y(L0+.8*D);o=c
- if(w is None or w-c<=10)and D>=.37:
-  d=(r(ct,c+5)-l(ct,c-5))/10
-  if d>.6:o=c+5-3/d
+ if D>=.37 and(w is None or w-c<=10):
+  lo=l(ct,c-5);hi=r(ct,c+5)
+  n=hi-lo
+  if n>6:o=c+5-30/n
  if w is not None and w-c>10:
   q=[p for p in C if c-5<=p[0]<=c+5]
   if len(q)>2:
