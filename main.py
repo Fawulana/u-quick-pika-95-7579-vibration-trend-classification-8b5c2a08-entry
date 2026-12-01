@@ -12,19 +12,19 @@ def V(t,v):
  k=n//5;A=U(x[:k]);B=U(x[-k:]);D=B-A
  e=max(.5,(t[-1]-t[0])/200);C=[];q=t[0]+e/2
  while q<=t[-1]:w=x[bisect_left(t,q-5):bisect_left(t,q+5)];w and C.append((q,U(w[::len(w)//400+1])));q+=e
- Y=lambda z:next((a for a,y in C if y>=z and len(w:=[b for q,b in C if a<=q<a+10])>1 and median(w)>=z),next((a for a,y in C if y>=z),None))
+ Y=lambda z:next((a for a,b in C if b>=z and len(w:=[b for q,b in C if a<=q<a+10])>1 and median(w)>=z),next((a for a,b in C if b>=z),None))
  def O(c):
   w=Y(A+.8*D)
   if w is None or w-c<=10:n=bisect_left(t,c+5)-bisect_left(t,c-5);return c+5-30/n if n>6 else c
-  if len(q:=[p for p in C if -5<=p[0]-c<=5])>2 and(s:=linear_regression(*zip(*q))[0])>.01:return c-min(15,.2*D/s)
+  if len(q:=[(a,b)for a,b in C if -5<=a-c<=5])>2 and(s:=linear_regression(*zip(*q))[0])>.01:return c-min(15,.2*D/s)
   return c
  def K(o):j=bisect_left(t,o);return 5<j<n-6 and t[j-1]-t[0]>=10 and t[-1]-t[j]>=14
  def H(o):
   if len(w:=sorted(x[bisect_left(t,o):bisect_left(t,o+20)]))<3:return 0
   p=w[9*~-len(w)//10]
   return p if len(f:=[a for a,b in zip(t,x)if a>=o and b>A+.35*(p-A)])>2 and f[-1]-f[0]>=2 and p-A>.35 and p-B>.25 and D<.45*(p-A)else 0
- if max(y for _,y in C)-max(A,B)>.3:
-  c=Y(A+.25*(max(y for _,y in C)-A))
+ if max(b for a,b in C)-max(A,B)>.3:
+  c=Y(A+.25*(max(b for a,b in C)-A))
   if c is not None:
    o=O(c)
    if H(o):
