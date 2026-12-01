@@ -3,11 +3,10 @@ from math import*
 from statistics import*
 from bisect import*
 import os
-def U(x):s=sorted(x);g=max(range(1,len(s)),key=lambda j:s[j]-s[j-1],default=0);return median(s[g:]if s[g+1:]and s[g]-s[g-1]>=.37 else s)
+def U(x):s=sorted(x);g=max(range(1,len(s)),key=lambda j:s[j]-s[j-1],default=0);return median(s[g:]if s[g]-s[g-1]>=.37 and g+1<len(s)else s)
 def V(t,v):
  x=[log(y or 1e-12)for y in v];s=sorted(x);g=max(range(1,len(s)),key=lambda j:s[j]-s[j-1],default=0)
- if s[g]-s[g-1]>=1.39:
-  t,x=map(list,zip(*[(a,b)for a,b in zip(t,x)if b>(s[g-1]+s[g])/2]))
+ if s[g]-s[g-1]>=1.39:t,x=map(list,zip(*[(a,b)for a,b in zip(t,x)if b>(s[g-1]+s[g])/2]))
  n=len(x)
  if n<15 or t[-1]-t[0]<14:return('insufficient_data',None)
  k=n//5;A=U(x[:k]);B=U(x[-k:]);D=B-A
@@ -16,12 +15,10 @@ def V(t,v):
  Y=lambda z:next((a for a,y in C if y>=z and len(w:=[b for q,b in C if a<=q<a+10])>1 and median(w)>=z),next((a for a,y in C if y>=z),None))
  def O(c):
   w=Y(A+.8*D)
-  if w is None or w-c<=10:
-   n=bisect_left(t,c+5)-bisect_left(t,c-5);return c+5-30/n if n>6 else c
-  if len(q:=[p for p in C if abs(p[0]-c)<=5])>2 and(s:=linear_regression(*zip(*q))[0])>.01:return c-min(15,.2*D/s)
+  if w is None or w-c<=10:n=bisect_left(t,c+5)-bisect_left(t,c-5);return c+5-30/n if n>6 else c
+  if len(q:=[p for p in C if -5<=p[0]-c<=5])>2 and(s:=linear_regression(*zip(*q))[0])>.01:return c-min(15,.2*D/s)
   return c
- def K(o):
-  j=bisect_left(t,o);return 5<j<n-6 and t[j-1]-t[0]>=10 and t[-1]-t[j]>=14
+ def K(o):j=bisect_left(t,o);return 5<j<n-6 and t[j-1]-t[0]>=10 and t[-1]-t[j]>=14
  def H(o):
   if len(w:=sorted(x[bisect_left(t,o):bisect_left(t,o+20)]))<3:return 0
   p=w[9*~-len(w)//10]
@@ -48,5 +45,4 @@ def V(t,v):
  return('sustained_rise',o)if B-L>max(.15,.25*D)else('step_stable',o)
 i=os.getenv("MAKEFUN_INPUT_DIR","/input");o=os.getenv("MAKEFUN_OUTPUT_DIR","/output")
 for f in os.listdir(i):
- if".in"in f:
-  d=load(open(i+"/"+f));a,b=V(*d.values());dump({"label":a,"onset_time":b},open(o+"/"+f[:-2]+"out","w"))
+ if".in"in f:a,b=V(*load(open(i+"/"+f)).values());dump(dict(label=a,onset_time=b),open(o+"/"+f[:-2]+"out","w"))
